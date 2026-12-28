@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Hosting: never add a nitro() plugin or a `preset` (e.g. vercel) to vite.config.ts — Lovable publishing runs on Cloudflare and a different preset makes every published page return 404.
