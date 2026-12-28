@@ -55,9 +55,11 @@ function RoomsPage() {
               <img
                 src={imgs[i % imgs.length]}
                 alt={`${r.name} — ${SITE.name}, ${SITE.city}`}
-                loading="lazy"
-                width={1600}
-                height={1100}
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                decoding="async"
+                width={1024}
+                height={768}
                 className="aspect-[4/3] w-full rounded-2xl object-cover shadow-[var(--shadow-elegant)]"
               />
               <div>

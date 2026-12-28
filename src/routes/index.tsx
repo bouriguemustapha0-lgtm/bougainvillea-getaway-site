@@ -58,8 +58,9 @@ function Home() {
           <img
             src={heroAsset}
             alt={heroAlt}
-            width={1920}
-            height={1200}
+            fetchPriority="high"
+            width={1600}
+            height={1194}
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/25 to-black/60" />
@@ -142,7 +143,7 @@ function Home() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {rooms.map((r) => (
               <article key={r.slug} className="card-soft flex flex-col">
-                <img src={roomImg} alt={`${r.name} — ${SITE.name}, ${SITE.city}`} loading="lazy" width={1600} height={1100} className="aspect-[4/3] w-full object-cover" />
+                <img src={roomImg} alt={`${r.name} — ${SITE.name}, ${SITE.city}`} loading="lazy" decoding="async" width={1600} height={1100} className="aspect-[4/3] w-full object-cover" />
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display text-2xl">{r.name}</h3>
                   <p className="mt-2 flex-1 text-sm text-muted-foreground">{r.blurb}</p>
