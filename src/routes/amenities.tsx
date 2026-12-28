@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, jsonLdScript } from "@/lib/schema";
-import heroImg from "@/assets/hero-pool.jpg";
+import { photos } from "@/lib/photos";
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/amenities")({
@@ -38,7 +38,7 @@ function AmenitiesPage() {
     <Layout>
       <section className="relative isolate overflow-hidden border-b border-border">
         <div className="absolute inset-0 -z-10">
-          <img src={heroImg} alt="" width={1920} height={1200} className="h-full w-full object-cover" />
+          <img src={photos.heroPool.src} alt="" fetchPriority="high" width={287} height={192} className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-black/45" />
         </div>
         <div className="container-page py-24 text-white">

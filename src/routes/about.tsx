@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, jsonLdScript } from "@/lib/schema";
-import exterior from "@/assets/exterior.jpg";
+import { photos } from "@/lib/photos";
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/about")({
@@ -45,7 +45,10 @@ function AboutPage() {
             <p className="mt-4 text-muted-foreground">{t("about_p3")}</p>
           </div>
           <img
-            src={exterior}
+            src={photos.exterior.src}
+            srcSet={photos.exterior.srcSet}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            decoding="async"
             alt=""
             loading="lazy"
             width={1600}

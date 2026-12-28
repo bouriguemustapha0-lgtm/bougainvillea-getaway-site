@@ -1,10 +1,6 @@
+import { photos } from "@/lib/photos";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
-import heroAsset from "@/assets/hero-dome.jpg";
-import gardenImg from "@/assets/garden.jpg";
-import breakfastImg from "@/assets/breakfast.jpg";
-import roomImg from "@/assets/room.jpg";
-import terraceImg from "@/assets/terrace.jpg";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, jsonLdScript, lodgingSchema } from "@/lib/schema";
 import { useT } from "@/i18n";
@@ -56,7 +52,9 @@ function Home() {
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <img
-            src={heroAsset}
+            src={photos.heroDome.src}
+            srcSet={photos.heroDome.srcSet}
+            sizes="100vw"
             alt={heroAlt}
             fetchPriority="high"
             width={1600}
@@ -99,9 +97,9 @@ function Home() {
             </ul>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <img src={gardenImg} alt="maison-d-hotes-avec-piscine-casablanca" loading="lazy" width={1600} height={1100} className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover shadow-[var(--shadow-elegant)]" />
-            <img src={terraceImg} alt="" loading="lazy" width={1600} height={1100} className="aspect-[4/5] w-full rounded-2xl object-cover" />
-            <img src={breakfastImg} alt="" loading="lazy" width={1600} height={1100} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+            <img src={photos.garden.src} srcSet={photos.garden.srcSet} sizes="(min-width: 768px) 50vw, 100vw" alt="maison-d-hotes-avec-piscine-casablanca" loading="lazy" decoding="async" width={1600} height={1100} className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover shadow-[var(--shadow-elegant)]" />
+            <img src={photos.terrace.src} alt="" loading="lazy" decoding="async" width={1600} height={1100} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+            <img src={photos.breakfast.src} alt="" loading="lazy" decoding="async" width={1600} height={1100} className="aspect-[4/5] w-full rounded-2xl object-cover" />
           </div>
         </div>
       </section>
@@ -143,7 +141,7 @@ function Home() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {rooms.map((r) => (
               <article key={r.slug} className="card-soft flex flex-col">
-                <img src={roomImg} alt={`${r.name} — ${SITE.name}, ${SITE.city}`} loading="lazy" decoding="async" width={1600} height={1100} className="aspect-[4/3] w-full object-cover" />
+                <img src={photos.roomSuiteInterior.src} srcSet={photos.roomSuiteInterior.srcSet} sizes="(min-width: 768px) 33vw, 100vw" alt={`${r.name} — ${SITE.name}, ${SITE.city}`} loading="lazy" decoding="async" width={1600} height={1100} className="aspect-[4/3] w-full object-cover" />
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display text-2xl">{r.name}</h3>
                   <p className="mt-2 flex-1 text-sm text-muted-foreground">{r.blurb}</p>

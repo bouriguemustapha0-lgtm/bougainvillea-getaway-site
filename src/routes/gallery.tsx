@@ -2,26 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, jsonLdScript } from "@/lib/schema";
-import hero from "@/assets/hero-pool.jpg";
-import garden from "@/assets/garden.jpg";
-import room from "@/assets/room.jpg";
-import breakfast from "@/assets/breakfast.jpg";
-import terrace from "@/assets/terrace.jpg";
-import exterior from "@/assets/exterior.jpg";
-import roomTwin from "@/assets/room-twin.jpg";
-import lounge from "@/assets/lounge.jpg";
-import roomDetail from "@/assets/room-detail.jpg";
-import roomArt from "@/assets/room-art.jpg";
-import domeInterior from "@/assets/dome-interior.jpg";
-import poolUmbrella from "@/assets/pool-umbrella.jpg";
-import ducks from "@/assets/ducks.jpg";
+import { photos, type Photo } from "@/lib/photos";
 import { useT } from "@/i18n";
 
-const groupImages: string[][] = [
-  [hero, poolUmbrella, terrace],
-  [garden, exterior, ducks],
-  [room, roomTwin, roomDetail, roomArt, domeInterior, lounge],
-  [breakfast],
+const groupImages: Photo[][] = [
+  [photos.heroPool, photos.poolUmbrella, photos.terrace],
+  [photos.garden, photos.exterior, photos.ducks],
+  [photos.roomSuiteInterior, photos.roomTwinBeds, photos.roomDetail, photos.roomArt, photos.domeInterior, photos.lounge],
+  [photos.breakfast],
 ];
 
 export const Route = createFileRoute("/gallery")({
@@ -65,10 +53,13 @@ function GalleryPage() {
             <div key={g.title}>
               <h2 className="font-display text-3xl">{g.title}</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {(groupImages[gi] ?? []).map((src, i) => (
-                  <figure key={i} className="overflow-hidden rounded-2xl border border-border">
+                {(groupImages[gi] ?? []).map((photo, i) => (
+                  <figure key={i} className="overflow-hidden rounded-2xl border border-border bg-muted">
                     <img
-                      src={src}
+                      src={photo.src}
+                      srcSet={photo.srcSet}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      decoding="async"
                       alt={g.alts[i] ?? ""}
                       loading="lazy"
                       width={1600}

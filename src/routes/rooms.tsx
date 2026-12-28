@@ -2,19 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, jsonLdScript } from "@/lib/schema";
-import roomTwinBeds from "@/assets/room-twin-beds-1024.webp";
-import roomTwinBedsSm from "@/assets/room-twin-beds-640.webp";
-import roomSuite from "@/assets/room-suite-1024.webp";
-import roomSuiteSm from "@/assets/room-suite-640.webp";
-import roomSuiteInterior from "@/assets/room-suite-interior-1024.webp";
-import roomSuiteInteriorSm from "@/assets/room-suite-interior-640.webp";
+import { photos } from "@/lib/photos";
 import { useT } from "@/i18n";
 
-const imgs = [
-  { lg: roomTwinBeds, sm: roomTwinBedsSm },
-  { lg: roomSuite, sm: roomSuiteSm },
-  { lg: roomSuiteInterior, sm: roomSuiteInteriorSm },
-];
+const imgs = [photos.roomTwinBeds, photos.roomSuite, photos.roomSuiteInterior];
 
 export const Route = createFileRoute("/rooms")({
   head: () => ({
@@ -58,12 +49,12 @@ function RoomsPage() {
       <section className="section-pad">
         <div className="container-page space-y-16">
           {rooms.map((r, i) => {
-            const img = imgs[i % imgs.length] ?? { lg: roomTwinBeds, sm: roomTwinBedsSm };
+            const img = imgs[i % imgs.length] ?? photos.roomTwinBeds;
             return (
             <article key={r.slug} className={`grid gap-10 md:grid-cols-2 md:items-center ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
               <img
-                src={img.lg}
-                srcSet={`${img.sm} 640w, ${img.lg} 1024w`}
+                src={img.src}
+                srcSet={img.srcSet}
                 sizes="(min-width: 768px) 50vw, 100vw"
                 alt={`${r.name} — ${SITE.name}, ${SITE.city}`}
                 loading={i === 0 ? "eager" : "lazy"}
