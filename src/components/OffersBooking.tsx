@@ -164,10 +164,6 @@ export function OffersBooking({ roomNames }: { roomNames: string[] }) {
         <span className="eyebrow">{c.eyebrow}</span>
         <h2 className="mt-2 font-display text-4xl sm:text-5xl">{c.title}</h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">{c.lead}</p>
-        <p className="mt-6 inline-flex items-start gap-3 rounded-2xl border border-primary/30 bg-accent px-4 py-3 text-sm font-medium text-accent-foreground">
-          <WhatsAppIcon className="mt-0.5 h-5 w-5 shrink-0 rounded-full" />
-          <span>{c.badge}</span>
-        </p>
 
         {/* Offer cards */}
         <div className="mt-10 grid gap-5 md:grid-cols-3">

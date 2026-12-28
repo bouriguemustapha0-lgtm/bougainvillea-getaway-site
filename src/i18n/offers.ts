@@ -15,7 +15,6 @@ export type OffersCopy = {
   eyebrow: string;
   title: string;
   lead: string;
-  badge: string;
   choose: string;
   selected: string;
   services: Record<Service, ServiceCopy>;
@@ -94,7 +93,6 @@ const fr: OffersCopy = {
   eyebrow: "Offres",
   title: "Nos offres et réservations",
   lead: "Une nuit au jardin, une table marocaine ou une journée barbecue : choisissez votre moment, nous le préparons pour vous.",
-  badge: "Sur réservation uniquement — Réservation préalable obligatoire via WhatsApp.",
   choose: "Choisir",
   selected: "Sélectionné",
   services: {
@@ -213,7 +211,6 @@ const en: OffersCopy = {
   eyebrow: "Offers",
   title: "Our Offers & Reservations",
   lead: "A night in the garden, a Moroccan table or a barbecue day: pick your moment and we get it ready for you.",
-  badge: "By reservation only — Advance booking required via WhatsApp.",
   choose: "Select",
   selected: "Selected",
   services: {
