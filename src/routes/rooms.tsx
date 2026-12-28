@@ -2,12 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, jsonLdScript } from "@/lib/schema";
-import roomTwinBeds from "@/assets/room-twin-beds.jpg";
-import roomSuite from "@/assets/room-suite.jpg";
-import roomSuiteInterior from "@/assets/room-suite-interior.jpg";
+import roomTwinBeds from "@/assets/room-twin-beds-1024.webp";
+import roomTwinBedsSm from "@/assets/room-twin-beds-640.webp";
+import roomSuite from "@/assets/room-suite-1024.webp";
+import roomSuiteSm from "@/assets/room-suite-640.webp";
+import roomSuiteInterior from "@/assets/room-suite-interior-1024.webp";
+import roomSuiteInteriorSm from "@/assets/room-suite-interior-640.webp";
 import { useT } from "@/i18n";
 
-const imgs = [roomTwinBeds, roomSuite, roomSuiteInterior];
+const imgs = [
+  { lg: roomTwinBeds, sm: roomTwinBedsSm },
+  { lg: roomSuite, sm: roomSuiteSm },
+  { lg: roomSuiteInterior, sm: roomSuiteInteriorSm },
+];
 
 export const Route = createFileRoute("/rooms")({
   head: () => ({
@@ -50,17 +57,21 @@ function RoomsPage() {
 
       <section className="section-pad">
         <div className="container-page space-y-16">
-          {rooms.map((r, i) => (
+          {rooms.map((r, i) => {
+            const img = imgs[i % imgs.length] ?? { lg: roomTwinBeds, sm: roomTwinBedsSm };
+            return (
             <article key={r.slug} className={`grid gap-10 md:grid-cols-2 md:items-center ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
               <img
-                src={imgs[i % imgs.length]}
+                src={img.lg}
+                srcSet={`${img.sm} 640w, ${img.lg} 1024w`}
+                sizes="(min-width: 768px) 50vw, 100vw"
                 alt={`${r.name} — ${SITE.name}, ${SITE.city}`}
                 loading={i === 0 ? "eager" : "lazy"}
                 fetchPriority={i === 0 ? "high" : "auto"}
                 decoding="async"
                 width={1024}
                 height={768}
-                className="aspect-[4/3] w-full rounded-2xl object-cover shadow-[var(--shadow-elegant)]"
+                className="aspect-[4/3] w-full rounded-2xl bg-muted object-cover shadow-[var(--shadow-elegant)]"
               />
               <div>
                 <h2 className="font-display text-4xl">{r.name}</h2>
@@ -88,7 +99,8 @@ function RoomsPage() {
                 <p className="mt-4 text-xs text-muted-foreground">{t("rooms_pricing_note")}</p>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
     </Layout>
