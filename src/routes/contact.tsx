@@ -79,7 +79,7 @@ function ContactPage() {
 
           <h2 className="mt-12 font-display text-3xl">{t("book_now")}</h2>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link to="/reservation" className="btn-primary text-sm">
+            <Link to="/" hash="offres-reservations" className="btn-primary text-sm">
               {t("book_now")}
             </Link>
             <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline text-sm">

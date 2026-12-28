@@ -48,7 +48,7 @@ export function Footer() {
           <h3 className="text-sm font-semibold text-ink">{t("footer_book_direct")}</h3>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
-              <Link to="/reservation" className="text-muted-foreground hover:text-primary">
+              <Link to="/" hash="offres-reservations" className="text-muted-foreground hover:text-primary">
                 {t("book_now")}
               </Link>
             </li>

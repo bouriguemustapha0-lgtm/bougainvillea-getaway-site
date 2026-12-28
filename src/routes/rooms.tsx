@@ -71,7 +71,7 @@ function RoomsPage() {
                   ))}
                 </ul>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link to="/reservation" className="btn-primary text-sm">
+                  <Link to="/" hash="offres-reservations" className="btn-primary text-sm">
                     {t("book_now")}
                   </Link>
                   <a

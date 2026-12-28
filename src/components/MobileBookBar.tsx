@@ -8,7 +8,7 @@ export function MobileBookBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 shadow-lg backdrop-blur md:hidden">
       <div className="flex gap-2">
-        <Link to="/reservation" className="btn-primary flex-1 text-sm">
+        <Link to="/" hash="offres-reservations" className="btn-primary flex-1 text-sm">
           {t("book_now")}
         </Link>
         <a

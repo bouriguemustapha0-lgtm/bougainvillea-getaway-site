@@ -8,6 +8,7 @@ import terraceImg from "@/assets/terrace.jpg";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, jsonLdScript, lodgingSchema } from "@/lib/schema";
 import { useT } from "@/i18n";
+import { OffersBooking } from "@/components/OffersBooking";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -70,7 +71,7 @@ function Home() {
           </h1>
           <p className="mt-6 max-w-xl text-lg text-white/90">{t("home_hero_lead")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/reservation" className="btn-primary">
+            <Link to="/" hash="offres-reservations" className="btn-primary">
               {t("book_now")}
             </Link>
             <Link to="/rooms" className="btn-outline border-white/60 text-white hover:bg-white/10">
@@ -104,8 +105,11 @@ function Home() {
         </div>
       </section>
 
+      {/* Offers & WhatsApp booking */}
+      <OffersBooking roomNames={rooms.map((r) => r.name)} />
+
       {/* Amenities strip */}
-      <section className="bg-secondary/40 section-pad">
+      <section className="section-pad">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -126,7 +130,7 @@ function Home() {
       </section>
 
       {/* Rooms preview */}
-      <section className="section-pad">
+      <section className="bg-secondary/40 section-pad">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -142,7 +146,7 @@ function Home() {
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display text-2xl">{r.name}</h3>
                   <p className="mt-2 flex-1 text-sm text-muted-foreground">{r.blurb}</p>
-                  <Link to="/reservation" className="btn-primary mt-5 self-start text-sm">
+                  <Link to="/" hash="offres-reservations" className="btn-primary mt-5 self-start text-sm">
                     {t("check_availability")}
                   </Link>
                 </div>
@@ -153,7 +157,7 @@ function Home() {
       </section>
 
       {/* Location teaser */}
-      <section className="bg-secondary/40 section-pad">
+      <section className="section-pad">
         <div className="container-page grid gap-10 md:grid-cols-2 md:items-center">
           <div>
             <span className="eyebrow">{t("home_location_eyebrow")}</span>
@@ -184,7 +188,7 @@ function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="section-pad">
+      <section className="bg-secondary/40 section-pad">
         <div className="container-page">
           <span className="eyebrow">{t("home_testimonials_eyebrow")}</span>
           <h2 className="mt-2 font-display text-4xl">{t("home_testimonials_title")}</h2>
@@ -202,7 +206,7 @@ function Home() {
       </section>
 
       {/* FAQ preview */}
-      <section className="bg-secondary/40 section-pad">
+      <section className="section-pad">
         <div className="container-page grid gap-10 md:grid-cols-[1fr_2fr]">
           <div>
             <span className="eyebrow">{t("home_faq_eyebrow")}</span>
@@ -230,7 +234,7 @@ function Home() {
           <p className="mt-4 max-w-2xl text-primary-foreground/90">{t("home_cta_lead")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/reservation"
+              to="/" hash="offres-reservations"
               className="inline-flex items-center rounded-full bg-background/95 px-5 py-3 text-sm font-medium text-ink hover:bg-background"
             >
               {t("book_now")}
